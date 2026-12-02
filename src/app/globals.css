@@ -523,3 +523,6 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
 .text-chrome-lines { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 /* Número de destaque (faixa de prova) */
 .proof-value { font-variant-numeric: tabular-nums; }
+
+/* LP automotivo: faixa de logos */
+@keyframes lp-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
