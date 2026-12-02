@@ -3,6 +3,8 @@ import { Inter, Manrope } from "next/font/google";
 import { site } from "@/config/site";
 import { leadIntegrationReady } from "@/config/env";
 import { pageMetadata } from "@/lib/seo";
+import { FaqList } from "@/components/Faq";
+import type { FAQ } from "@/content/types";
 import { LeadForm } from "@/components/LeadForm";
 import { Logo } from "@/components/Logo";
 import { LpFooter } from "@/components/LpFooter";
@@ -97,6 +99,15 @@ const cases = [
   { client: "Vaapty Petrópolis", before: "3 a 7", after: "55", label: "carros vendidos no melhor mês" },
   { client: "Roberto, da Vaapty", before: "35", after: "130+", label: "carros vendidos por mês" },
   { client: "Vaapty Cachoeirinha", before: null, after: "1º mês", label: "meta da unidade atingida já no início" },
+];
+
+const faqs: FAQ[] = [
+  { q: "Vocês atendem só o setor automotivo?", a: "Nossa principal especialização é o setor automotivo, com estratégias para intermediação, revendas, repasse, lojas de motos, oficinas, funilarias e estéticas automotivas." },
+  { q: "Qual é o diferencial da Digital Xpert?", a: "Temos duas lojas próprias de veículos. As estratégias que usamos com os clientes são desenvolvidas e testadas nas nossas operações, que vendem mais de 100 carros por mês." },
+  { q: "O que significa gerar visitas prontas para fechar negócio?", a: "Não paramos no lead. Os anúncios atraem o cliente, a LAVIN.IA atende e qualifica (interesse, troca, financiamento) e a visita é agendada. Sua equipe recebe o cliente pronto para negociar." },
+  { q: "Preciso contratar todos os serviços?", a: "Não. A estrutura de cada loja é definida no diagnóstico, de acordo com o que a sua operação precisa." },
+  { q: "Como funciona o diagnóstico?", a: "Você preenche o formulário, nosso time analisa o cenário da sua loja e conversa com você pelo WhatsApp para mostrar onde estão as oportunidades e o que vale ajustar primeiro." },
+  { q: "Quanto preciso investir?", a: "Depende do escopo e dos objetivos da sua loja. O investimento em mídia é pago diretamente ao Google e ao Meta, separado dos honorários da agência. Falamos dos dois valores com clareza no diagnóstico." },
 ];
 
 const fluxo = ["Anúncios", "Leads", "Atendimento", "Qualificação", "Agendamento", "Visitas", "Vendas"];
@@ -282,6 +293,22 @@ export default function LpAutomotivo() {
 
           <div className="mt-14 text-center">
             <Cta label="final" className="w-full sm:w-auto" />
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section aria-labelledby="faq-title" className="border-t border-white/10 bg-[#171717] py-20 sm:py-28">
+        <div className="mx-auto max-w-3xl px-5 sm:px-8">
+          <Eyebrow>Perguntas frequentes</Eyebrow>
+          <h2 id="faq-title" className={cx(H, "mt-5 text-[clamp(1.9rem,1.3rem+2.2vw,2.75rem)] font-bold tracking-[-0.03em]")}>
+            Antes de falar com a gente
+          </h2>
+          <div className="mt-10">
+            <FaqList faqs={faqs} />
+          </div>
+          <div className="mt-12">
+            <Cta label="faq" className="w-full sm:w-auto" />
           </div>
         </div>
       </section>
