@@ -38,11 +38,14 @@ export function LeadForm({
   integrationReady,
   location,
   whatsappRedirect,
+  outOfProfileRedirect,
 }: {
   integrationReady: boolean;
   location: string;
   /** Número (só dígitos, com DDI). Quando definido, o lead qualificado vai direto para o WhatsApp após o envio. */
   whatsappRedirect?: string | null;
+  /** Quando definido, quem fica abaixo do faturamento mínimo é levado para este endereço após o envio. */
+  outOfProfileRedirect?: string;
 }) {
   const uid = useId();
   const [step, setStep] = useState<1 | 2>(1);
@@ -138,6 +141,7 @@ export function LeadForm({
       if (res.ok && data.ok === true && data.qualified === false) {
         setStatus("outOfProfile");
         track("lead_fora_do_perfil", { form_location: location, revenue: values.faturamento });
+        if (outOfProfileRedirect) window.setTimeout(() => window.location.assign(outOfProfileRedirect), 400);
         requestAnimationFrame(() => statusRef.current?.focus());
         return;
       }
@@ -229,12 +233,20 @@ export function LeadForm({
         <p className="mt-3 text-text-secondary">
           Hoje o nosso diagnóstico é feito para empresas que faturam a partir de {MIN_REVENUE_LABEL}. Guardamos seu contato e, quando fizer sentido, podemos conversar.
         </p>
-        <p className="mt-3 text-text-secondary">
-          Para a fase em que sua empresa está, separamos materiais práticos para organizar o atendimento, definir metas e investir com segurança.
-        </p>
-        <Link href="/materiais" className={btn("primary", "mt-8")}>
-          Ver materiais práticos <ArrowIcon />
-        </Link>
+        {outOfProfileRedirect ? (
+          <a href={outOfProfileRedirect} className={btn("primary", "mt-8")}>
+            Conhecer a Digital Xpert <ArrowIcon />
+          </a>
+        ) : (
+          <>
+            <p className="mt-3 text-text-secondary">
+              Para a fase em que sua empresa está, separamos materiais práticos para organizar o atendimento, definir metas e investir com segurança.
+            </p>
+            <Link href="/materiais" className={btn("primary", "mt-8")}>
+              Ver materiais práticos <ArrowIcon />
+            </Link>
+          </>
+        )}
       </div>
     );
   }

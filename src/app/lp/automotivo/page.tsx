@@ -160,7 +160,7 @@ export default function LpAutomotivo() {
             <div id="diagnostico" className="hero-rise scroll-mt-6 rounded-[28px] border border-white/10 bg-[#171717]/95 p-6 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)] backdrop-blur sm:p-8" style={{ ["--d" as string]: "160ms" }}>
               <h2 className={cx(H, "text-[1.5rem] font-bold tracking-[-0.02em]")}>Solicite seu diagnóstico</h2>
               <p className="mb-6 mt-2 text-sm leading-5 text-[#a3a3a3]">Converse com um especialista que vive o mercado automotivo na prática.</p>
-              <LeadForm integrationReady={leadIntegrationReady} location={LOC} whatsappRedirect={whatsappNumber} />
+              <LeadForm integrationReady={leadIntegrationReady} location={LOC} whatsappRedirect={whatsappNumber} outOfProfileRedirect="/" />
             </div>
           </div>
         </div>
