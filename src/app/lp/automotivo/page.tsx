@@ -13,7 +13,7 @@ import { CountUp, StickyCta } from "./LpClient";
 
 /**
  * LP de anúncio para o setor automotivo (modelo da proposta comercial da AEG, com identidade e números da DX).
- * Blocos: topo com formulário, cases, diferencial + dores + Método Xpert, serviços. Fora do índice e do sitemap.
+ * Blocos: topo com formulário, cases, diferencial + dores + Método Xpert. Fora do índice e do sitemap.
  */
 const head = Manrope({ subsets: ["latin"], weight: ["500", "600", "700", "800"], variable: "--lp-head", display: "swap" });
 const body = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--lp-body", display: "swap" });
@@ -92,45 +92,6 @@ const pilares = [
   },
 ];
 
-const servicos = [
-  {
-    t: "Tráfego pago",
-    sub: "Meta Ads e Google Ads",
-    d: "Campanhas pensadas para loja de veículos, não para qualquer negócio.",
-    items: ["Venda de estoque e ofertas", "Captação de veículos: compra e troca", "Segmentação pela região da loja", "Otimização contínua pelo custo por visita"],
-  },
-  {
-    t: "Criativos e roteiros",
-    sub: "Vídeos e artes de veículos",
-    d: "Anúncio que mostra o carro e a loja do jeito que o cliente quer ver.",
-    items: ["Roteiros para o vendedor gravar", "Artes e vídeos de estoque", "Testes de ganchos e ângulos", "Renovação frequente dos criativos"],
-  },
-  {
-    t: "Landing pages",
-    sub: "Páginas de captação",
-    d: "Páginas rápidas no celular, feitas para virar conversa no WhatsApp.",
-    items: ["Página de oferta e de captação", "Formulário com qualificação", "Botão direto para o WhatsApp", "Mensuração de cada contato"],
-  },
-  {
-    t: "LAVIN.IA",
-    sub: "Atendimento com inteligência artificial",
-    d: "Atendimento imediato, inclusive à noite e no fim de semana.",
-    items: ["Atendimento 24 horas no WhatsApp", "Qualificação: interesse, troca e financiamento", "Agendamento de visitas e avaliações", "Follow-up automático de quem sumiu"],
-  },
-  {
-    t: "CRM e indicadores",
-    sub: "Do lead à venda",
-    d: "Cada contato registrado, da origem até o fechamento.",
-    items: ["Funil do lead à venda", "Origem de cada contato", "Painel de indicadores da loja", "Vendas devolvidas ao Google e ao Meta"],
-  },
-  {
-    t: "Estruturação comercial",
-    sub: "Processo e rotina do time",
-    d: "Processo para o time aproveitar cada oportunidade gerada.",
-    items: ["Roteiros de atendimento", "Rotina de follow-up", "Confirmação de visitas", "Acompanhamento de agendamentos e gargalos"],
-  },
-];
-
 /** Números dos relatos em vídeo (ditos pelos próprios clientes). */
 const cases = [
   { client: "Vaapty Petrópolis", before: "3 a 7", after: "55", label: "carros vendidos no melhor mês" },
@@ -161,13 +122,13 @@ export default function LpAutomotivo() {
                 className={cx(H, "hero-rise mt-6 text-[clamp(2.4rem,1.3rem+4.2vw,4.5rem)] font-extrabold leading-[1.04] tracking-[-0.035em]")}
                 style={{ ["--d" as string]: "60ms" }}
               >
-                Vendemos <Grad>mais de 100 carros por mês</Grad> nas nossas próprias lojas.
+                Geramos visitas na sua loja, <Grad>prontas para fechar negócio.</Grad>
               </h1>
               <p className={cx(H, "hero-rise mt-5 text-[clamp(1.35rem,1rem+1.2vw,1.85rem)] font-semibold leading-snug tracking-[-0.02em] text-[#d4d4d4]")} style={{ ["--d" as string]: "100ms" }}>
-                Agora, nossa agência está à disposição da sua loja.
+                Geração de demanda e atendimento completos. O cliente chega até você pronto para negociar.
               </p>
               <p className="hero-rise mt-5 max-w-[36rem] text-[1.0625rem] leading-[1.65] text-[#a3a3a3] sm:text-[1.125rem]" style={{ ["--d" as string]: "140ms" }}>
-                Ajudamos sua loja de carros a vender mais todos os meses, com a mesma estrutura de marketing, tecnologia e vendas que usamos nas nossas operações.
+                É a mesma estrutura que usamos para vender <strong className="font-semibold text-white">mais de 100 carros por mês</strong> nas nossas próprias lojas, agora à disposição da sua.
               </p>
 
               <ul className="hero-rise mt-10 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/10 pt-8 sm:grid-cols-4" style={{ ["--d" as string]: "220ms" }}>
@@ -318,40 +279,6 @@ export default function LpAutomotivo() {
               </li>
             ))}
           </ol>
-
-        </div>
-      </section>
-
-      {/* 04 · Serviços */}
-      <section aria-labelledby="servicos-title" className="border-t border-white/10 bg-[#171717] py-20 sm:py-28 lg:py-32">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="reveal flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-3xl">
-              <Eyebrow>O que entregamos</Eyebrow>
-              <h2 id="servicos-title" className={cx(H, "mt-5 text-[clamp(1.9rem,1.2rem+2.4vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em]")}>
-                Tudo o que sua loja precisa para <Grad>vender mais</Grad>, em um só lugar.
-              </h2>
-            </div>
-            <p className="max-w-sm text-[0.95rem] leading-relaxed text-[#a3a3a3]">Você não precisa contratar tudo. A estrutura de cada loja é definida no diagnóstico.</p>
-          </div>
-
-          <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {servicos.map((sv, i) => (
-              <li key={sv.t} className="reveal flex flex-col rounded-[24px] border border-white/10 bg-[#090909] p-7" style={{ ["--reveal-delay" as string]: `${(i % 3) * 70}ms` }}>
-                <p className="text-[0.75rem] font-semibold uppercase tracking-[0.16em] text-[#a3a3a3]">{sv.sub}</p>
-                <h3 className={cx(H, "mt-2 text-[1.5rem] font-bold leading-tight tracking-[-0.02em]")}>{sv.t}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-[#a3a3a3]">{sv.d}</p>
-                <ul className="mt-6 space-y-2.5 border-t border-white/10 pt-6 text-[0.95rem]">
-                  {sv.items.map((it) => (
-                    <li key={it} className="flex gap-3">
-                      <CheckIcon className="mt-0.5 size-5 shrink-0 text-white" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
 
           <div className="mt-14 text-center">
             <Cta label="final" className="w-full sm:w-auto" />
