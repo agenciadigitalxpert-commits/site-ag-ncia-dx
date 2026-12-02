@@ -34,12 +34,14 @@ export const absoluteUrl = (path = "/") => `${siteUrl}${path === "/" ? "" : path
 
 /** Container oficial do Google Tag Manager (ID público, não é segredo). A variável de ambiente sobrescreve. */
 const DEFAULT_GTM_ID = "GTM-NL8SVB3Z";
+/** Pixel "Digital Xpert" do Gerenciador de Eventos (o pixel histórico do site; ID público). A variável sobrescreve. */
+const DEFAULT_META_PIXEL_ID = "1129809674627323";
 
 export const tracking = {
   // Só aceita o formato de ID do GTM (vai para dentro de um script inline).
   gtmId: /^GTM-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GTM_ID?.trim() ?? "") ? process.env.NEXT_PUBLIC_GTM_ID!.trim() : DEFAULT_GTM_ID,
   ga4Id: process.env.NEXT_PUBLIC_GA4_ID?.trim() || null,
-  metaPixelId: process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() || null,
+  metaPixelId: /^\d{10,20}$/.test(process.env.NEXT_PUBLIC_META_PIXEL_ID?.trim() ?? "") ? process.env.NEXT_PUBLIC_META_PIXEL_ID!.trim() : DEFAULT_META_PIXEL_ID,
 };
 
 export const hasOptionalTracking = Boolean(tracking.gtmId || tracking.ga4Id || tracking.metaPixelId);

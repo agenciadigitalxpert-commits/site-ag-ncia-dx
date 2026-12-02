@@ -28,9 +28,10 @@ type Ids = { gtmId: string | null; ga4Id: string | null; metaPixelId: string | n
 /**
  * Gerencia o consentimento (LGPD) e atualiza o Consent Mode v2.
  * Regras para evitar disparos duplicados:
- *  - Com GTM configurado (carregado no <head>, tudo negado por padrão), GA4 e Meta Pixel
- *    ficam DENTRO do GTM; tags que não são do Google precisam exigir consentimento lá.
- *  - Sem GTM, GA4 e Meta Pixel são carregados diretamente, cada um conforme sua categoria.
+ *  - Com GTM configurado (carregado no <head>, tudo negado por padrão), o GA4 fica DENTRO do GTM.
+ *  - O Meta Pixel é sempre carregado pelo site (com consentimento de publicidade).
+ *    NÃO crie tag do Meta Pixel no GTM, senão os eventos duplicam.
+ *  - Sem GTM, o GA4 é carregado diretamente (com consentimento de análise).
  */
 export function ConsentManager({ ids }: { ids: Ids }) {
   // Lê a escolha salva sem setState em efeito (e sem divergência de hidratação).
@@ -59,6 +60,13 @@ export function ConsentManager({ ids }: { ids: Ids }) {
         ad_personalization: c.ads ? "granted" : "denied",
       };
 
+      // Meta Pixel: carregado pelo site (não pelo GTM), só com consentimento de publicidade.
+      // Os eventos "Lead" (lead qualificado) e "WhatsAppClick" saem de lib/analytics.ts.
+      if (ids.metaPixelId && c.ads && !loaded.current.pixel) {
+        loadPixel(ids.metaPixelId);
+        loaded.current.pixel = true;
+      }
+
       if (ids.gtmId) {
         // O GTM já carrega no <head> com tudo negado; aqui só atualizamos o consentimento.
         w.gtag("consent", "update", consentState);
@@ -75,10 +83,6 @@ export function ConsentManager({ ids }: { ids: Ids }) {
         loaded.current.ga4 = true;
       }
 
-      if (ids.metaPixelId && c.ads && !loaded.current.pixel) {
-        loadPixel(ids.metaPixelId);
-        loaded.current.pixel = true;
-      }
     },
     [ids],
   );
@@ -113,7 +117,7 @@ export function ConsentManager({ ids }: { ids: Ids }) {
 
   return (
     <>
-      <PixelPageViews enabled={Boolean(!ids.gtmId && ids.metaPixelId && consent?.ads)} />
+      <PixelPageViews enabled={Boolean(ids.metaPixelId && consent?.ads)} />
       {banner ? (
         <div
           role="region"
