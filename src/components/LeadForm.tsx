@@ -18,6 +18,7 @@ import {
 import { site } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { readAttribution } from "@/lib/utm";
+import { readConsent } from "@/components/consent/store";
 import { ArrowIcon, CheckIcon, btn, cx } from "./ui";
 import { Select } from "./Select";
 
@@ -126,6 +127,7 @@ export function LeadForm({
           elapsedMs: Date.now() - (startedAt.current ?? mountedAt.current),
           page: window.location.pathname,
           attribution: readAttribution(),
+          adsConsent: readConsent()?.ads !== false, // falso só se a pessoa recusou publicidade
         }),
       });
       const data = await res.json().catch(() => ({}));

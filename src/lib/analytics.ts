@@ -46,7 +46,8 @@ export function track(event: AnalyticsEvent, params: Params = {}) {
   }
   // Meta Pixel: só o lead confirmado vira evento padrão "Lead".
   if (typeof window.fbq === "function") {
-    if (event === "generate_lead") window.fbq("track", "Lead");
+    // eventID = id do lead: o mesmo enviado pelo servidor (Conversions API), para a Meta não contar duas vezes.
+    if (event === "generate_lead") window.fbq("track", "Lead", {}, safe.lead_id ? { eventID: String(safe.lead_id) } : undefined);
     else if (event === "whatsapp_click") window.fbq("trackCustom", "WhatsAppClick");
   }
 }

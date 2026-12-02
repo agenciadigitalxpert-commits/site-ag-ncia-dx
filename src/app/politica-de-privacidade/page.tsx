@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <li>dados técnicos de acesso necessários para o funcionamento e a segurança do site, como endereço IP, tipo de navegador e páginas acessadas, registrados pelos servidores de hospedagem;</li>
           <li>origem da visita (parâmetros UTM da campanha, página de entrada e site de referência), associada à solicitação enviada pelo formulário para sabermos qual canal gerou o contato;</li>
           {hasOptionalTracking ? (
-            <li>dados de navegação por meio de cookies de medição e publicidade, somente se você consentir. Veja a <Link href="/politica-de-cookies">política de cookies</Link>.</li>
+            <li>dados de navegação por meio de cookies: os de publicidade da Meta ficam ativos por padrão e você pode recusá-los a qualquer momento no aviso ou em &ldquo;Preferências de cookies&rdquo;; os de medição e publicidade do Google só com o seu aceite. Veja a <Link href="/politica-de-cookies">política de cookies</Link>.</li>
           ) : (
             <li>atualmente, o site não utiliza cookies de medição de audiência ou de publicidade. Veja a <Link href="/politica-de-cookies">política de cookies</Link>.</li>
           )}
@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           <li><strong>Responder à sua solicitação de diagnóstico</strong> e conduzir a conversa comercial que você iniciou (procedimentos preliminares relacionados a contrato, art. 7º, V, da LGPD).</li>
           <li><strong>Organizar o atendimento</strong> em nosso sistema de gestão de clientes (CRM), para que a sua solicitação não se perca (legítimo interesse, art. 7º, IX).</li>
           <li><strong>Entender quais canais geram contatos</strong>, usando dados de origem da visita de forma agregada (legítimo interesse).</li>
-          <li><strong>Medir audiência e campanhas</strong>, quando houver cookies opcionais, apenas com o seu consentimento (art. 7º, I).</li>
+          <li><strong>Medir campanhas de anúncios</strong>: com os cookies da Meta, com base no legítimo interesse e com direito de recusa a qualquer momento (art. 7º, IX); com os cookies do Google, apenas com o seu consentimento (art. 7º, I).</li>
           <li><strong>Cumprir obrigações legais</strong> e exercer direitos em processos, quando aplicável.</li>
         </ul>
         <p>Não vendemos dados pessoais e não usamos os dados do formulário para finalidades incompatíveis com as descritas aqui.</p>
@@ -60,7 +60,8 @@ export default function PrivacyPage() {
           <li>provedor de hospedagem do site;</li>
           <li>plataforma de formulários, CRM e ferramentas de integração usadas para receber e encaminhar sua solicitação;</li>
           <li>ferramentas de comunicação usadas para o contato, como o WhatsApp;</li>
-          {hasOptionalTracking ? <li>ferramentas de medição e publicidade, conforme as escolhas feitas no aviso de cookies.</li> : null}
+          {hasOptionalTracking ? <li>ferramentas de medição e publicidade (Google e Meta), conforme as escolhas feitas no aviso de cookies;</li> : null}
+          {hasOptionalTracking ? <li>Meta (Facebook e Instagram): quando você envia o formulário de diagnóstico e não recusou os cookies de publicidade, informamos a conversão à Meta com o seu telefone e o seu primeiro nome criptografados (hash), apenas para medir o resultado das campanhas.</li> : null}
         </ul>
         <p>Alguns desses fornecedores podem armazenar dados fora do Brasil. Nesses casos, buscamos fornecedores que adotem salvaguardas compatíveis com a LGPD.</p>
 

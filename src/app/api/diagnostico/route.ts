@@ -1,6 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { MIN_FILL_MS, isQualifiedRevenue, normalizeBrPhone, validateLead, type LeadInput } from "@/lib/lead";
 import { cleanAttribution, clientIp, deliver, rateLimited } from "@/lib/webhook";
+import { sendMetaLead } from "@/lib/meta-capi";
+import { tracking } from "@/config/env";
 
 /**
  * Recebe o formulário de diagnóstico e repassa para o CRM/webhook.
@@ -115,6 +117,28 @@ export async function POST(request: Request) {
     return NextResponse.json(
       { ok: false, code: "delivery_failed", message: "Não conseguimos registrar sua solicitação agora. Seus dados continuam no formulário; tente novamente em instantes." },
       { status: 502 },
+    );
+  }
+
+  // Conversions API (Meta): só lead qualificado e só se a pessoa não recusou cookies de publicidade.
+  // Roda depois da resposta (after), sem atrasar o formulário. Mesmo event_id do Pixel = sem duplicar.
+  if (qualified && body.adsConsent !== false && tracking.metaPixelId) {
+    const cookies = request.headers.get("cookie") ?? "";
+    const cookie = (name: string) => cookies.match(new RegExp(`(?:^|;\\s*)${name}=([^;]+)`))?.[1] ?? null;
+    const origin = request.headers.get("origin") ?? "";
+    const page = str(body.page, 200);
+    after(() =>
+      sendMetaLead({
+        pixelId: tracking.metaPixelId!,
+        eventId: id,
+        eventSourceUrl: origin && page ? `${origin}${page}` : undefined,
+        phoneE164Digits: normalizeBrPhone(input.whatsapp),
+        firstName: input.nome,
+        ip: clientIp(request) === "local" ? null : clientIp(request),
+        userAgent: request.headers.get("user-agent"),
+        fbp: cookie("_fbp"),
+        fbc: cookie("_fbc"),
+      }),
     );
   }
 

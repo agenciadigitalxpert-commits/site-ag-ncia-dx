@@ -41,14 +41,14 @@ export default function CookiesPage() {
         <ul>
           <li><strong>Necessários:</strong> indispensáveis para o funcionamento e a segurança do site. Não dependem de consentimento.</li>
           <li><strong>Medição de audiência:</strong> ajudam a entender como o site é usado, de forma estatística. Só são ativados com o seu consentimento.</li>
-          <li><strong>Publicidade:</strong> permitem medir resultados de campanhas e formar públicos de anúncios. Só são ativados com o seu consentimento.</li>
+          <li><strong>Publicidade:</strong> permitem medir resultados de campanhas e formar públicos de anúncios. Os da Meta (Pixel) ficam ativos por padrão e podem ser recusados a qualquer momento; os do Google só são ativados com o seu consentimento.</li>
         </ul>
 
         <h2>O que usamos hoje</h2>
         {!hasOptionalTracking ? (
           <p>No momento, o site <strong>não utiliza</strong> cookies de medição de audiência nem de publicidade. Por isso, não exibimos aviso de consentimento. Se isso mudar, esta página será atualizada e você poderá escolher o que aceitar antes de qualquer ferramenta opcional ser carregada.</p>
         ) : (
-          <p>Ferramentas opcionais só são carregadas depois da sua escolha no aviso de cookies. Se você recusar, elas não são ativadas.</p>
+          <p>O Meta Pixel é carregado desde a primeira visita e deixa de funcionar se você clicar em &ldquo;Rejeitar&rdquo; ou desligar &ldquo;Publicidade&rdquo;. As ferramentas do Google só são ativadas depois do seu aceite.</p>
         )}
         <DataTable caption="Cookies e armazenamentos utilizados pelo site" columns={["Nome", "Categoria", "Finalidade", "Duração"]} rows={rows} />
 

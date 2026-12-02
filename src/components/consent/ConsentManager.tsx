@@ -29,7 +29,8 @@ type Ids = { gtmId: string | null; ga4Id: string | null; metaPixelId: string | n
  * Gerencia o consentimento (LGPD) e atualiza o Consent Mode v2.
  * Regras para evitar disparos duplicados:
  *  - Com GTM configurado (carregado no <head>, tudo negado por padrão), o GA4 fica DENTRO do GTM.
- *  - O Meta Pixel é sempre carregado pelo site (com consentimento de publicidade).
+ *  - O Meta Pixel é carregado pelo site e fica ATIVO POR PADRÃO (modelo de recusa): só para se a
+ *    pessoa clicar em "Rejeitar" ou desligar "Publicidade". O aviso diz isso de forma explícita.
  *    NÃO crie tag do Meta Pixel no GTM, senão os eventos duplicam.
  *  - Sem GTM, o GA4 é carregado diretamente (com consentimento de análise).
  */
@@ -60,11 +61,13 @@ export function ConsentManager({ ids }: { ids: Ids }) {
         ad_personalization: c.ads ? "granted" : "denied",
       };
 
-      // Meta Pixel: carregado pelo site (não pelo GTM), só com consentimento de publicidade.
+      // Meta Pixel: carregado pelo site (não pelo GTM). Ativo por padrão; para se a pessoa recusar.
       // Os eventos "Lead" (lead qualificado) e "WhatsAppClick" saem de lib/analytics.ts.
       if (ids.metaPixelId && c.ads && !loaded.current.pixel) {
         loadPixel(ids.metaPixelId);
         loaded.current.pixel = true;
+      } else if (!c.ads && loaded.current.pixel) {
+        (w as unknown as { fbq?: (...a: unknown[]) => void }).fbq?.("consent", "revoke");
       }
 
       if (ids.gtmId) {
@@ -92,23 +95,31 @@ export function ConsentManager({ ids }: { ids: Ids }) {
     if (consent) apply(consent);
   }, [consent?.analytics, consent?.ads, apply]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Sem escolha salva: o Meta Pixel já começa ativo (modelo de recusa: só para se a pessoa rejeitar).
+  // Os cookies do Google continuam dependendo do aceite (Consent Mode negado por padrão).
+  useEffect(() => {
+    if (!ready || consent || !ids.metaPixelId || loaded.current.pixel) return;
+    loadPixel(ids.metaPixelId);
+    loaded.current.pixel = true;
+  }, [ready, consent, ids.metaPixelId]);
+
   useEffect(() => {
     const open = () => {
       const c = readConsent();
-      setDraft({ analytics: c?.analytics ?? false, ads: c?.ads ?? false });
+      setDraft({ analytics: c?.analytics ?? false, ads: c?.ads ?? Boolean(ids.metaPixelId) });
       dialogRef.current?.showModal();
     };
     window.addEventListener(OPEN_PREFS_EVENT, open);
     return () => window.removeEventListener(OPEN_PREFS_EVENT, open);
-  }, []);
+  }, [ids.metaPixelId]);
 
   const decide = (analytics: boolean, ads: boolean) => {
     const prev = consent;
     dialogRef.current?.close();
     setDismissed(true);
     saveConsent(analytics, ads); // dispara CONSENT_EVENT → snapshot atualiza → efeito aplica
-    // Revogação: recarrega para descarregar scripts já ativos.
-    if (prev && ((prev.analytics && !analytics) || (prev.ads && !ads))) window.location.reload();
+    // Revogação: recarrega para descarregar scripts já ativos (inclui o Pixel ativo por padrão).
+    if ((prev && ((prev.analytics && !analytics) || (prev.ads && !ads))) || (loaded.current.pixel && !ads)) window.location.reload();
   };
 
   const choiceButton = "min-h-11 rounded-full border border-border-secondary px-3 text-sm font-medium hover:bg-bg-fill-secondary-hover";
@@ -117,7 +128,7 @@ export function ConsentManager({ ids }: { ids: Ids }) {
 
   return (
     <>
-      <PixelPageViews enabled={Boolean(ids.metaPixelId && consent?.ads)} />
+      <PixelPageViews enabled={Boolean(ids.metaPixelId && (consent ? consent.ads : true))} />
       {banner ? (
         <div
           role="region"
@@ -125,14 +136,15 @@ export function ConsentManager({ ids }: { ids: Ids }) {
           className="cookie-banner surface-graphite border border-border-secondary p-3 shadow-xl sm:p-4"
         >
           <p className="text-sm leading-5">
-            Com sua permissão, usamos cookies de {hasAnalyticsTool ? "medição" : ""}
-            {hasAnalyticsTool && hasAdsTool ? " e " : ""}{hasAdsTool ? "publicidade" : ""}.
+            {ids.metaPixelId
+              ? "Usamos cookies para medir nossos anúncios. Os de publicidade da Meta já estão ativos e você pode recusá-los; os demais só com o seu aceite."
+              : <>Com sua permissão, usamos cookies de {hasAnalyticsTool ? "medição" : ""}{hasAnalyticsTool && hasAdsTool ? " e " : ""}{hasAdsTool ? "publicidade" : ""}.</>}
           </p>
           <div className="mt-2 grid grid-cols-[auto_1fr_1fr] items-center gap-2">
             <button
               type="button"
               onClick={() => {
-                setDraft({ analytics: false, ads: false });
+                setDraft({ analytics: false, ads: Boolean(ids.metaPixelId) });
                 dialogRef.current?.showModal();
               }}
               className="min-h-11 px-1 text-sm underline underline-offset-4 hover:text-text-secondary"
