@@ -5,6 +5,7 @@ import { leadIntegrationReady } from "@/config/env";
 import { pageMetadata } from "@/lib/seo";
 import { LeadForm } from "@/components/LeadForm";
 import { Logo } from "@/components/Logo";
+import { LpFooter } from "@/components/LpFooter";
 import { TestimonialCards } from "@/components/TestimonialCards";
 import { TrackedLink } from "@/components/TrackedLink";
 import { ArrowIcon, CheckIcon, cx } from "@/components/ui";
@@ -218,6 +219,7 @@ export default function LpAutomotivo() {
       </section>
 
       <StickyCta label="Solicite seu diagnóstico" location={LOC} />
+      <LpFooter />
     </div>
   );
 }

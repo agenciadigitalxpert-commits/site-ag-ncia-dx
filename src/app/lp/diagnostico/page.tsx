@@ -9,6 +9,7 @@ import type { FAQ } from "@/content/types";
 import { FaqList } from "@/components/Faq";
 import { LeadForm } from "@/components/LeadForm";
 import { Logo } from "@/components/Logo";
+import { LpFooter } from "@/components/LpFooter";
 import { TestimonialCards } from "@/components/TestimonialCards";
 import { TrackedLink } from "@/components/TrackedLink";
 import { ArrowIcon, CheckIcon, Container, btn, cx } from "@/components/ui";
@@ -342,6 +343,7 @@ export default function LpDiagnostico() {
           </div>
         </Container>
       </section>
+      <LpFooter />
     </>
   );
 }

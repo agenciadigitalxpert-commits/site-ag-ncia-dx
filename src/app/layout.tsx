@@ -5,6 +5,7 @@ import { site } from "@/config/site";
 import { isIndexable, siteUrl, tracking, hasOptionalTracking, whatsappNumber } from "@/config/env";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { HideOnLp } from "@/components/HideOnLp";
 import { SiteEffects } from "@/components/SiteEffects";
 import { RouteTracker } from "@/components/RouteTracker";
 import { ConsentManager } from "@/components/consent/ConsentManager";
@@ -82,7 +83,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="conteudo" tabIndex={-1} className="flex-1 focus:outline-none">
           {children}
         </main>
-        <Footer />
+        <HideOnLp>
+          <Footer />
+        </HideOnLp>
         <SiteEffects />
         <RouteTracker />
         {whatsappNumber ? <WhatsAppButton number={whatsappNumber} /> : null}
