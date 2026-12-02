@@ -37,9 +37,12 @@ const empty: LeadInput = {
 export function LeadForm({
   integrationReady,
   location,
+  whatsappRedirect,
 }: {
   integrationReady: boolean;
   location: string;
+  /** Número (só dígitos, com DDI). Quando definido, o lead qualificado vai direto para o WhatsApp após o envio. */
+  whatsappRedirect?: string | null;
 }) {
   const uid = useId();
   const [step, setStep] = useState<1 | 2>(1);
@@ -54,6 +57,7 @@ export function LeadForm({
   const step2Heading = useRef<HTMLHeadingElement>(null);
   const moreFields = useRef<HTMLDetailsElement>(null);
   const honeypot = useRef<HTMLInputElement>(null);
+  const [waHref, setWaHref] = useState<string | null>(null);
 
   useEffect(() => {
     mountedAt.current = Date.now();
@@ -148,6 +152,20 @@ export function LeadForm({
             lead_id: data.id,
           });
         }
+        if (whatsappRedirect) {
+          const msg = [
+            "Olá! Acabei de solicitar o diagnóstico pelo site.",
+            `Nome: ${values.nome.trim()}`,
+            `Empresa: ${values.empresa.trim()}`,
+            `Faturamento: ${values.faturamento}`,
+          ].join("\n");
+          const href = `https://wa.me/${whatsappRedirect}?text=${encodeURIComponent(msg)}`;
+          setWaHref(href);
+          track("whatsapp_click", { link_location: `${location}_auto_redirect` });
+          // Pequena espera para Pixel/GTM registrarem o Lead antes de sair da página
+          // (o servidor também envia o Lead pela Conversions API).
+          window.setTimeout(() => window.location.assign(href), 700);
+        }
         requestAnimationFrame(() => statusRef.current?.focus());
         return;
       }
@@ -180,9 +198,23 @@ export function LeadForm({
           <CheckIcon className="!text-current" />
         </span>
         <h3 className="mt-6 text-h3">Recebemos sua solicitação, {values.nome.trim().split(" ")[0]}.</h3>
-        <p className="mt-3 text-text-secondary">
-          Nossa equipe vai chamar você pelo WhatsApp {values.whatsapp} para conversar sobre sua empresa e combinar o diagnóstico.
-        </p>
+        {waHref ? (
+          <>
+            <p className="mt-3 text-text-secondary">Abrindo o WhatsApp para você falar com nosso time agora…</p>
+            <a
+              href={waHref}
+              onClick={() => track("whatsapp_click", { link_location: `${location}_success_button` })}
+              className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-[12px] bg-[#25d366] px-5 text-[0.9375rem] font-semibold text-black"
+            >
+              Abrir o WhatsApp
+            </a>
+            <p className="mt-3 text-sm leading-5 text-text-secondary">Se não abrir sozinho, toque no botão acima.</p>
+          </>
+        ) : (
+          <p className="mt-3 text-text-secondary">
+            Nossa equipe vai chamar você pelo WhatsApp {values.whatsapp} para conversar sobre sua empresa e combinar o diagnóstico.
+          </p>
+        )}
         <p className="mt-8 text-sm leading-5 text-text-secondary">
           Enquanto isso, veja <Link className="underline underline-offset-2 hover:text-text-primary" href="/metodologia">como funciona nossa metodologia</Link>.
         </p>
